@@ -20,9 +20,11 @@ def insertEstudiante(nombre,carrera):
  
 def softDeleteEstudiante(id):
     cursor=mysql.connection.cursor()
-    cursor.execute("UPDATE tb_alumnos SET state=0 WHERE id= %s",(id))
+    cursor.execute("UPDATE tb_alumnos SET state=0 WHERE id= %s",(id,))
+    eliminado = cursor.rowcount > 0
     mysql.connection.commit()
     cursor.close()
+    return eliminado
 
 # funcion para consultar un solo estudiante
 def selectOne(id):
